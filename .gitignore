@@ -1,0 +1,21 @@
+# Secrets — ne jamais committer
+app/.env
+app/.env.local
+app/.env.production
+docker/.env
+
+# Node
+app/node_modules/
+app/.svelte-kit/
+app/build/
+app/dist/
+
+# Docker — données persistantes
+docker/pocketbase/data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+*.swp

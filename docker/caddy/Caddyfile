@@ -1,0 +1,14 @@
+# ============================================================
+# MODE TEST — accès par IP sans SSL
+# Remplacer ":80" par "bureau.sudmayennebasket.com" pour la prod
+# Caddy génèrera le certificat SSL automatiquement
+# ============================================================
+
+:80 {
+    reverse_proxy pocketbase:8090 {
+        flush_interval -1
+        # Supprime Accept-Encoding pour forcer PocketBase à répondre sans gzip
+        # (nécessaire en HTTP plain, sera supprimé en HTTPS avec domaine)
+        header_up -Accept-Encoding
+    }
+}
